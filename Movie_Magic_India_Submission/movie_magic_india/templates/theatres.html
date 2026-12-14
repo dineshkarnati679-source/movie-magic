@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Theatres in {{ selected_city }} – Movie Magic{% endblock %}
+{% block content %}
+<section class="hero p-4 rounded-4 mb-4"><p class="text-danger fw-bold mb-2">CINEMAS ACROSS INDIA</p><h1 class="h2 fw-bold">Find theatres in your city</h1><p class="text-light-emphasis mb-0">Choose a city to view cinema listings.</p></section>
+<form method="get" class="row g-2 mb-4"><div class="col-md-9"><select class="form-select" name="city">{% for c in indian_cities %}<option value="{{ c }}" {% if c==selected_city %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div><div class="col-md-3 d-grid"><button class="btn btn-danger">Find Theatres</button></div></form>
+<h2 class="h4 mb-3">Theatre listings · {{ selected_city }}</h2><div class="row g-3">{% for name in theatre_names %}<div class="col-md-4"><div class="card h-100 p-3"><h3 class="h5">{{ name }}</h3><p class="text-secondary small mb-0">{{ selected_city }}, India · Cinema listing</p></div></div>{% endfor %}</div>
+<p class="alert alert-warning mt-4 mb-0">College-project demo: these are sample cinema listings, not a complete directory. Actual theatre addresses, movie schedules, ticket prices and seat availability need a live cinema/ticketing data provider.</p>
+{% endblock %}
